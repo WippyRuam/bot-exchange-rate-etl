@@ -1,0 +1,92 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOT Exchange Rate ETL | User Guide</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #17283a; background: #f3f7fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.65; }
+    header { background: #103c52; color: #fff; padding: 2.5rem max(1.25rem, calc((100% - 900px)/2)); }
+    header p { color: #d0e3ec; margin-bottom: 0; }
+    main { max-width: 900px; margin: 1.5rem auto 4rem; padding: 0 1.25rem; }
+    section { background: #fff; border: 1px solid #dbe5eb; border-radius: 10px; margin: 1rem 0; padding: 1.25rem 1.5rem; }
+    h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.2; }
+    h2 { color: #104761; margin-top: 0; font-size: 1.25rem; }
+    a { color: #075c83; } code, pre { font-family: Consolas, monospace; }
+    code { background: #edf3f6; padding: .1rem .3rem; border-radius: 3px; overflow-wrap: anywhere; }
+    pre { background: #102f40; color: #eff8fb; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; color: inherit; }
+    .note { border-left: 4px solid #2589a5; background: #edf8fb; padding: .8rem 1rem; }
+    table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #dbe5eb; vertical-align: top; }
+    footer { color: #506779; font-size: .9rem; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>BOT Exchange Rate ETL</h1>
+  <p>User guide &middot; Daily interbank USD/THB reference rates</p>
+</header>
+<main>
+  <section>
+    <h2>What this job does</h2>
+    <p>The job requests the latest 20 published weighted-average interbank USD/THB reference rates from the Bank of Thailand (BOT), validates them, and saves them in SQLite. A rate is Thai baht per 1 US dollar.</p>
+    <p class="note">The job runs only when started. It does not schedule itself or automatically create a daily task.</p>
+  </section>
+  <section>
+    <h2>1. Prepare</h2>
+    <ol>
+      <li>Install Python 3.11 or newer and <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>.</li>
+      <li>Register at the <a href="https://portal.api.bot.or.th/portal/catalogue-products/exchange-rates-1">BOT API portal</a>, subscribe to Exchange Rates, and obtain your token.</li>
+      <li>Create a file named <code>.env</code> in the project folder and add the line below, replacing the placeholder with your own token.</li>
+    </ol>
+    <pre><code>api_key=YOUR_BOT_TOKEN</code></pre>
+    <p>Keep this file private. Git ignores <code>.env</code>. If an <code>api_key</code> environment variable is set, it takes precedence over the file.</p>
+  </section>
+  <section>
+    <h2>2. Install and run</h2>
+    <p>Open PowerShell in the project directory:</p>
+    <pre><code>uv sync
+uv run python bot_exchange.py --name YourEnglishName</code></pre>
+    <p>Replace <code>YourEnglishName</code> with your own name using English letters, numbers, underscores or hyphens. The database is created at <code>.venv/bot_api_daily_YourEnglishName.db</code>. If the name is omitted, the job uses <code>APPLICANT_NAME</code> if set, otherwise <code>applicant</code>.</p>
+    <p>For a different location, add <code>--db path/to/rates.db</code>. Use the default location for the take-home assignment. Copy the finished database somewhere safe before recreating <code>.venv</code>.</p>
+  </section>
+  <section>
+    <h2>3. Understand the data</h2>
+    <p>BOT is queried in windows of up to 31 calendar days until 20 distinct published dates are found. Weekends and holidays can have no observation. Dates and positive finite decimal rates are checked before the batch is written.</p>
+    <table><thead><tr><th scope="col">Table and column</th><th scope="col">Meaning</th></tr></thead><tbody>
+      <tr><td><code>exchange_rates.period</code></td><td>Publication date in ISO format; primary key.</td></tr>
+      <tr><td><code>exchange_rates.rate</code></td><td>THB per USD, stored as decimal text to preserve precision.</td></tr>
+    </tbody></table>
+    <p>Each batch is saved in one transaction. Running again inserts new dates and updates changed rates without duplicating dates. Corrections older than the latest 20 observations need a separate backfill. The table can grow beyond 20 rows over time.</p>
+  </section>
+  <section>
+    <h2>4. Project structure</h2>
+    <p><code>extract/</code> calls the API, <code>transform/</code> validates the data, <code>load/</code> writes SQLite, and <code>jobs/bot_exchange_rate_daily.py</code> coordinates those steps. The shared API client and SQLite loader can be reused by other jobs; each dataset should retain its own validation and schema.</p>
+    <p><code>config.py</code> contains settings and token loading; <code>sources.py</code> contains endpoint paths. <code>bot_exchange.py</code> starts the command-line interface.</p>
+  </section>
+  <section>
+    <h2>5. Verify and troubleshoot</h2>
+    <pre><code>uv run python -m unittest discover -s tests -v</code></pre>
+    <p>Tests use simulated API responses and temporary databases. A live job run separately checks your BOT connection.</p>
+    <ul>
+      <li><strong>Missing key:</strong> check <code>.env</code> or the environment variable without displaying the token.</li>
+      <li><strong>HTTP 401 or 403:</strong> check the token and Exchange Rates subscription.</li>
+      <li><strong>Connection or server error:</strong> check the network and try later. Temporary errors are retried up to twice; each request has a 30-second timeout.</li>
+      <li><strong>Zero rows changed:</strong> this is normal if an earlier run already saved the same rates.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>6. Schedule a daily run</h2>
+    <p>On Windows, create a Task Scheduler task with a daily trigger. Set the program to the full path of <code>uv.exe</code> (find it with <code>Get-Command uv</code>), arguments to <code>run python bot_exchange.py --name YourEnglishName</code>, and <strong>Start in</strong> to this project folder. Choose a time after BOT publishes its data, then run the task manually to check it. The computer and task must be available for the schedule to run; configure missed-run behavior as needed.</p>
+    <p>For ongoing operations, capture failures, check for stale dates, and maintain tested backups. The project does not configure these services for you.</p>
+  </section>
+  <section>
+    <h2>7. Submit</h2>
+    <p>Review and publish the source in a public GitHub repository without credentials or <code>.venv</code>. Attach the generated database separately. Include your own AI tool, approximate time spent, and MBTI result in the email.</p>
+  </section>
+  <footer>See <a href="README.md">README.md</a> for technical details and <a href="NOTES.md">NOTES.md</a> for assignment decisions.</footer>
+</main>
+</body>
+</html>

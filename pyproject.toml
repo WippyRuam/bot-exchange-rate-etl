@@ -1,0 +1,6 @@
+﻿[project]
+name = "bot-exchange-rate"
+version = "1.0.0"
+description = "Store the latest BOT USD/THB reference rates in SQLite"
+requires-python = ">=3.11"
+dependencies = []
