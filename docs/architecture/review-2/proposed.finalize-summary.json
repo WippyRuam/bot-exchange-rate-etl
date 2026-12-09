@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\proposed.json",
+    "sha256": "5cfbc15a26b9a298d3cbb562e2c5b22fe2274073a13287bbffcd2c558b60717a",
+    "bytes": 2955
+  },
+  "artifact": {
+    "path": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\proposed.html",
+    "sha256": "5051befd398654295c3dcb965c1aadd84f29baec893a6b71d6007468a8da68fb",
+    "bytes": 942169
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\review-2\\proposed.finalize.json",
+    "summaryReceipt": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\review-2\\proposed.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\review-2\\proposed.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3182,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "layoutReviewRecommendation": {
+    "action": "inspect-leading-space",
+    "evidence": {
+      "measured": true,
+      "emptyTopPx": 204,
+      "emptyTopRatio": 0.317,
+      "occupiedTop": 204,
+      "viewBoxTop": 0,
+      "canvasHeight": 644,
+      "typicalNodeHeight": 60,
+      "reviewSuggested": true
+    },
+    "reason": "Measured content, including routes and labels, leaves a large empty area above the diagram. This is a composition suggestion, not a failed gate.",
+    "repair": "Check whether that leading space is intentional. If not, reposition the connected scene nearer the canvas origin while retaining room for its actual boundaries, labels and return routes. Preserve all meaning and user-fixed geometry, then rerun finalize. No screenshot is required."
+  }
+}

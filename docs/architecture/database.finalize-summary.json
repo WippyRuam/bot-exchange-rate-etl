@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\database.json",
+    "sha256": "47bacb4e91dd418605071a59d16d73ed9daa846eab62f818682d685a8a031c4b",
+    "bytes": 5286
+  },
+  "artifact": {
+    "path": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\database.html",
+    "sha256": "de3b7f15996ae8c07e86fcceddbf71335b58113ecb25dcbdddc95a47c9c632a1",
+    "bytes": 948699
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\database.finalize.json",
+    "summaryReceipt": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\database.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\database.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "b20145e6bc5f7055458f23225541b45ba51aa4dd",
+    "count": 4
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2949,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

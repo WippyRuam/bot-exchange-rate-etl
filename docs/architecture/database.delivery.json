@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "350bdcaa-5c86-48e3-8887-53263aeba7ab",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\database.json",
+  "output": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\database.html",
+  "specification": {
+    "sha256": "47bacb4e91dd418605071a59d16d73ed9daa846eab62f818682d685a8a031c4b",
+    "bytes": 5286
+  },
+  "artifact": {
+    "sha256": "de3b7f15996ae8c07e86fcceddbf71335b58113ecb25dcbdddc95a47c9c632a1",
+    "bytes": 948699
+  }
+}

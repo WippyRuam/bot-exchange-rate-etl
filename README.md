@@ -137,6 +137,10 @@ NOTES.md                         # Assignment decisions
 
 To add a source, reuse the HTTP client and SQLite loader where they fit, then add the source-specific mapping, validation, and schema. Follow the [new API pipeline template](docs/add-api-template.md) for a worked example. A larger deployment would also need orchestration, monitoring, rate-limit coordination, and durable run tracking.
 
+## Architecture documentation
+
+See [architecture.md](docs/architecture.md) for the current ETL and database diagrams, plus a clearly labelled proposal for scaling to more API sources. Interactive Archify HTML diagrams can be downloaded and opened locally.
+
 ## Tests
 
 ```bash

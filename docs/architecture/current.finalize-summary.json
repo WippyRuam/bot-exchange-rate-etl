@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\current.json",
+    "sha256": "3ec3cae23a6d956421b06d170f9b6b310b859cf2e7794b7d31347a517965611f",
+    "bytes": 3090
+  },
+  "artifact": {
+    "path": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\current.html",
+    "sha256": "118fada62b49cb0f3486a7fd6a374d982112cb8bca23b0a328d8dd2e2055d6b7",
+    "bytes": 950319
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\current.finalize.json",
+    "summaryReceipt": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\current.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\current.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "b20145e6bc5f7055458f23225541b45ba51aa4dd",
+    "count": 12
+  },
+  "codeAnalysisOffer": {
+    "action": "offer-code-analysis",
+    "reason": "Archify’s built-in Architecture Diagnosis adds component findings, a radial star map, and a rotatable 3D view of repository dependencies.",
+    "instruction": "Use the referenced pitch once per repository and wait for consent before starting.",
+    "dependencies": "installed",
+    "diagramButton": true,
+    "quality": "showcase",
+    "start": {
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\barwi\\AppData\\Local\\Temp\\archify-diagram-tool\\archify\\bin\\archify.mjs",
+        "start",
+        "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate",
+        "--ir",
+        "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\current.json",
+        "--quality",
+        "showcase"
+      ]
+    },
+    "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3537,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

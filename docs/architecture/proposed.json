@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Proposed scale-out ETL - not implemented",
+    "output": "docs/architecture/proposed.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "schedule",
+      "type": "external",
+      "label": "Scheduler",
+      "sublabel": "Triggers jobs"
+    },
+    {
+      "id": "registry",
+      "type": "backend",
+      "label": "Source registry",
+      "sublabel": "Endpoints and policies"
+    },
+    {
+      "id": "orchestrator",
+      "type": "backend",
+      "label": "Orchestrator",
+      "sublabel": "Runs and retries"
+    },
+    {
+      "id": "limiter",
+      "type": "backend",
+      "label": "Rate limiter",
+      "sublabel": "Per credential / provider"
+    },
+    {
+      "id": "workers",
+      "type": "backend",
+      "label": "ETL workers",
+      "sublabel": "Source adapters"
+    },
+    {
+      "id": "providers",
+      "type": "external",
+      "label": "Provider APIs",
+      "sublabel": "BOT and other sources"
+    },
+    {
+      "id": "storage",
+      "type": "database",
+      "label": "Shared database",
+      "sublabel": "Masters + observations"
+    },
+    {
+      "id": "monitor",
+      "type": "backend",
+      "label": "Observability",
+      "sublabel": "Logs, status, alerts"
+    }
+  ],
+  "connections": [
+    {
+      "id": "trigger",
+      "from": "schedule",
+      "to": "orchestrator",
+      "label": "trigger",
+      "variant": "emphasis"
+    },
+    {
+      "id": "config",
+      "from": "registry",
+      "to": "orchestrator",
+      "label": "job config"
+    },
+    {
+      "id": "dispatch",
+      "from": "orchestrator",
+      "to": "workers",
+      "label": "dispatch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "permit",
+      "from": "workers",
+      "to": "limiter",
+      "label": "request permit"
+    },
+    {
+      "id": "fetch",
+      "from": "workers",
+      "to": "providers",
+      "label": "permitted GET"
+    },
+    {
+      "id": "data",
+      "from": "providers",
+      "to": "workers",
+      "label": "responses"
+    },
+    {
+      "id": "store",
+      "from": "workers",
+      "to": "storage",
+      "label": "validated upsert",
+      "variant": "emphasis"
+    },
+    {
+      "id": "telemetry",
+      "from": "orchestrator",
+      "to": "monitor",
+      "label": "run outcomes"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Proposed only",
+      "items": [
+        "No scheduler, worker fleet or registry exists yet",
+        "Choose infrastructure after measuring workload"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Safety",
+      "items": [
+        "Shared rate limits must include retries and all workers",
+        "Use durable idempotency and transactional writes"
+      ]
+    }
+  ]
+}

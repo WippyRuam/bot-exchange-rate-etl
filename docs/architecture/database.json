@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Current SQLite schema",
+    "output": "docs/architecture/database.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/WippyRuam/bot-exchange-rate-etl.git",
+      "revision": "b20145e6bc5f7055458f23225541b45ba51aa4dd",
+      "provider": "github"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapY": 38,
+    "gapX": 90
+  },
+  "entities": [
+    {
+      "id": "pair",
+      "label": "currency_pair_master",
+      "row": 0,
+      "col": 0,
+      "sources": [
+        {
+          "path": "bot_etl/load/reference_rate.py",
+          "line": 9,
+          "end_line": 12
+        }
+      ],
+      "attributes": [
+        {
+          "name": "pair_id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "base_currency",
+          "type": "TEXT"
+        },
+        {
+          "name": "quote_currency",
+          "type": "TEXT"
+        },
+        {
+          "name": "unit",
+          "type": "TEXT"
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "label": "rate_source_master",
+      "row": 1,
+      "col": 1,
+      "sources": [
+        {
+          "path": "bot_etl/load/reference_rate.py",
+          "line": 13,
+          "end_line": 15
+        }
+      ],
+      "attributes": [
+        {
+          "name": "source_id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "source_name",
+          "type": "TEXT"
+        },
+        {
+          "name": "rate_type",
+          "type": "TEXT"
+        },
+        {
+          "name": "endpoint_path",
+          "type": "TEXT",
+          "key": "uk"
+        }
+      ]
+    },
+    {
+      "id": "rates",
+      "label": "exchange_rates",
+      "row": 0,
+      "col": 1,
+      "sources": [
+        {
+          "path": "bot_etl/load/reference_rate.py",
+          "line": 41,
+          "end_line": 45
+        }
+      ],
+      "attributes": [
+        {
+          "name": "period",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "rate",
+          "type": "TEXT"
+        },
+        {
+          "name": "pair_id",
+          "type": "INTEGER",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "pair.pair_id"
+        },
+        {
+          "name": "source_id",
+          "type": "INTEGER",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "source.source_id"
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "label": "exchange_rates_denormalized",
+      "row": 1,
+      "col": 0,
+      "sources": [
+        {
+          "path": "bot_etl/load/reference_rate.py",
+          "line": 16,
+          "end_line": 22
+        }
+      ],
+      "attributes": [
+        {
+          "name": "period",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "rate",
+          "type": "TEXT"
+        },
+        {
+          "name": "pair_id",
+          "type": "INTEGER",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "pair.pair_id"
+        },
+        {
+          "name": "source_id",
+          "type": "INTEGER",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "source.source_id"
+        },
+        {
+          "name": "base_currency",
+          "type": "TEXT"
+        },
+        {
+          "name": "quote_currency",
+          "type": "TEXT"
+        },
+        {
+          "name": "unit",
+          "type": "TEXT"
+        },
+        {
+          "name": "source_name",
+          "type": "TEXT"
+        },
+        {
+          "name": "rate_type",
+          "type": "TEXT"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rates_pair",
+      "from": "rates",
+      "to": "pair",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true
+    },
+    {
+      "id": "rates_source",
+      "from": "rates",
+      "to": "source",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true
+    },
+    {
+      "id": "report_pair",
+      "from": "report",
+      "to": "pair",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true
+    },
+    {
+      "id": "report_source",
+      "from": "report",
+      "to": "source",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Database rules",
+      "items": [
+        "currency pair has a unique base and quote combination",
+        "Dates and rates use TEXT; rate precision is retained"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Reporting refresh",
+      "items": [
+        "The loader populates the reporting table by joining source observations to the two masters",
+        "The reporting table has its own foreign keys to the masters; no physical foreign key to exchange_rates"
+      ]
+    }
+  ]
+}

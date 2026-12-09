@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Current BOT exchange-rate ETL",
+    "output": "docs/architecture/current.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/WippyRuam/bot-exchange-rate-etl.git",
+      "revision": "b20145e6bc5f7055458f23225541b45ba51aa4dd",
+      "provider": "github"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "operator",
+      "type": "external",
+      "label": "Operator",
+      "sublabel": "Manual command",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 45,
+          "end_line": 49
+        }
+      ]
+    },
+    {
+      "id": "cli",
+      "type": "backend",
+      "label": "CLI",
+      "sublabel": "Options and exit status",
+      "sources": [
+        {
+          "path": "bot_etl/cli.py",
+          "line": 14,
+          "end_line": 31
+        }
+      ]
+    },
+    {
+      "id": "job",
+      "type": "backend",
+      "label": "Daily job",
+      "sublabel": "Collect 20 published dates",
+      "sources": [
+        {
+          "path": "bot_etl/jobs/bot_exchange_rate_daily.py",
+          "line": 8,
+          "end_line": 25
+        }
+      ]
+    },
+    {
+      "id": "extract",
+      "type": "backend",
+      "label": "Extract",
+      "sublabel": "JSON client and retries",
+      "sources": [
+        {
+          "path": "bot_etl/extract/bot.py",
+          "line": 7,
+          "end_line": 16
+        },
+        {
+          "path": "bot_etl/extract/api_client.py",
+          "line": 12,
+          "end_line": 45
+        }
+      ]
+    },
+    {
+      "id": "bot",
+      "type": "external",
+      "label": "BOT API",
+      "sublabel": "Interbank USD / THB",
+      "sources": [
+        {
+          "path": "bot_etl/sources.py",
+          "line": 1,
+          "end_line": 2
+        },
+        {
+          "path": "bot_etl/config.py",
+          "line": 5,
+          "end_line": 6
+        }
+      ]
+    },
+    {
+      "id": "validate",
+      "type": "backend",
+      "label": "Transform",
+      "sublabel": "date + Decimal validation",
+      "sources": [
+        {
+          "path": "bot_etl/transform/reference_rate.py",
+          "line": 6,
+          "end_line": 14
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "type": "backend",
+      "label": "Load",
+      "sublabel": "Atomic upsert + mapping",
+      "sources": [
+        {
+          "path": "bot_etl/load/reference_rate.py",
+          "line": 41,
+          "end_line": 70
+        },
+        {
+          "path": "bot_etl/load/sqlite_loader.py",
+          "line": 6,
+          "end_line": 13
+        }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "type": "database",
+      "label": "SQLite",
+      "sublabel": "Rates, masters, reporting",
+      "sources": [
+        {
+          "path": "bot_etl/load/reference_rate.py",
+          "line": 9,
+          "end_line": 22
+        },
+        {
+          "path": "bot_etl/load/reference_rate.py",
+          "line": 41,
+          "end_line": 45
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "start",
+      "from": "operator",
+      "to": "cli",
+      "label": "uv run",
+      "variant": "emphasis"
+    },
+    {
+      "id": "invoke",
+      "from": "cli",
+      "to": "job",
+      "label": "run job",
+      "variant": "emphasis"
+    },
+    {
+      "id": "request",
+      "from": "job",
+      "to": "extract",
+      "label": "date windows",
+      "variant": "emphasis"
+    },
+    {
+      "id": "https",
+      "from": "extract",
+      "to": "bot",
+      "label": "HTTPS GET"
+    },
+    {
+      "id": "data",
+      "from": "extract",
+      "to": "validate",
+      "label": "observations"
+    },
+    {
+      "id": "selected",
+      "from": "validate",
+      "to": "job",
+      "label": "valid rates"
+    },
+    {
+      "id": "write",
+      "from": "job",
+      "to": "load",
+      "label": "20 rates",
+      "variant": "emphasis"
+    },
+    {
+      "id": "transaction",
+      "from": "load",
+      "to": "sqlite",
+      "label": "transaction",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Existing implementation only; no scheduler installed",
+        "Reads the latest 20 published observations"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Data integrity",
+      "items": [
+        "SQLite text preserves dates and decimal precision",
+        "Upserts update corrections; foreign keys map masters"
+      ]
+    }
+  ]
+}

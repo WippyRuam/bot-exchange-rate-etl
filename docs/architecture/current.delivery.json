@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2bcf7953-1698-410e-803f-40f98f5163e8",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\current.json",
+  "output": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\current.html",
+  "specification": {
+    "sha256": "b7d128f2d341c086e389ef3180baada0fc7397220c602046f27ea6657e591c7f",
+    "bytes": 4744
+  },
+  "artifact": {
+    "sha256": "f3e47e3b3c2e391bd48f97a434c9c3cfeaac03cf4f4709d7ada107ad9adde536",
+    "bytes": 950319
+  }
+}

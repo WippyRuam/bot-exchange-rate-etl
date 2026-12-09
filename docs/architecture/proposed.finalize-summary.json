@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\proposed.json",
+    "sha256": "7f68eedd46beb97904f3c2bdd6eee1e7c79cdf2a2edd26a01301997381b82e8d",
+    "bytes": 2955
+  },
+  "artifact": {
+    "path": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\proposed.html",
+    "sha256": "b6ad12c3153125bec7fb4c9ad25bc04890a64f57853a2da46690729c5fa1e0a7",
+    "bytes": 941700
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\proposed.finalize.json",
+    "summaryReceipt": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\proposed.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\barwi\\OneDrive\\Documents\\Project\\mts_exchange_rate\\docs\\architecture\\proposed.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2957,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
