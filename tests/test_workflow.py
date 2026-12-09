@@ -3,6 +3,7 @@ import sqlite3
 import tempfile
 import unittest
 from datetime import date
+from decimal import Decimal
 from pathlib import Path
 from unittest.mock import patch
 
@@ -19,17 +20,17 @@ class WorkflowTests(unittest.TestCase):
         with patch("bot_etl.jobs.bot_exchange_rate_daily.fetch_window", side_effect=responses) as fetch:
             result = collect_latest("secret", date(2026, 12, 31))
         self.assertEqual(len(result), 20)
-        self.assertEqual(result[-1][0], "2026-12-15")
+        self.assertEqual(result[-1], (date(2026, 12, 15), Decimal("15")))
         self.assertEqual(fetch.call_count, 2)
 
     def test_save_is_idempotent_and_preserves_precision(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "rates.db"
-            rows = [("2026-12-01", "35.1234567")]
+            rows = [(date(2026, 12, 1), Decimal("35.1234567"))]
             self.assertEqual(save_rates(path, rows), 1)
             self.assertEqual(save_rates(path, rows), 0)
             with closing(sqlite3.connect(path)) as connection:
-                self.assertEqual(connection.execute("SELECT period, rate FROM exchange_rates").fetchall(), rows)
+                self.assertEqual(connection.execute("SELECT period, rate FROM exchange_rates").fetchall(), [("2026-12-01", "35.1234567")])
 
 
 if __name__ == "__main__":

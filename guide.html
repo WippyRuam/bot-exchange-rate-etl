@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -54,15 +54,15 @@ uv run python bot_exchange.py --name YourEnglishName</code></pre>
   </section>
   <section>
     <h2>3. Understand the data</h2>
-    <p>BOT is queried in windows of up to 31 calendar days until 20 distinct published dates are found. Weekends and holidays can have no observation. Dates and positive finite decimal rates are checked before the batch is written.</p>
+    <p>BOT is queried in windows of up to 31 calendar days until 20 distinct published dates are found. Weekends and holidays can have no observation. The transform converts dates to Python date values and rates to Decimal values, then validates them. The loader saves them as ISO date and decimal text in SQLite.</p>
     <table><thead><tr><th scope="col">Table and column</th><th scope="col">Meaning</th></tr></thead><tbody>
-      <tr><td><code>exchange_rates.period</code></td><td>Publication date in ISO format; primary key.</td></tr>
+      <tr><td><code>exchange_rates.period</code></td><td>Publication date in ISO format; part of the composite primary key.</td></tr>
       <tr><td><code>exchange_rates.rate</code></td><td>THB per USD, stored as decimal text to preserve precision.</td></tr>
     </tbody></table>
     <p>Each batch is saved in one transaction. Running again inserts new dates and updates changed rates without duplicating dates. Corrections older than the latest 20 observations need a separate backfill. The table can grow beyond 20 rows over time.</p>
   </section>
   <section>
-    <h2>4. Project structure</h2>
+    <h2>4. Project structure</h2><p>The database also includes <code>currency_pair_master</code> and <code>rate_source_master</code>. The observation table has <code>pair_id</code> and <code>source_id</code> foreign keys. The <code>exchange_rates_denormalized</code> reporting table joins observations to these masters and displays its currency pair, units and source. These fields do not represent intraday highs or lows.</p>
     <p><code>extract/</code> calls the API, <code>transform/</code> validates the data, <code>load/</code> writes SQLite, and <code>jobs/bot_exchange_rate_daily.py</code> coordinates those steps. The shared API client and SQLite loader can be reused by other jobs; each dataset should retain its own validation and schema.</p>
     <p><code>config.py</code> contains settings and token loading; <code>sources.py</code> contains endpoint paths. <code>bot_exchange.py</code> starts the command-line interface.</p>
   </section>
